@@ -22,3 +22,13 @@ export async function fetchMovies(query: string): Promise<Movie[]> {
   );
   return data.results;
 }
+
+const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
+
+export function getImageUrl(
+  path: string | null,
+  size: 'w500' | 'original'
+): string {
+  if (path) return `${IMAGE_BASE_URL}/${size}${path}`;
+  return size === 'w500' ? '/no-poster.svg' : '/no-backdrop.svg';
+}

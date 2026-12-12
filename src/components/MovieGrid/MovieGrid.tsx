@@ -1,4 +1,5 @@
 import type { Movie } from '../../types/movie';
+import { getImageUrl } from '../../services/movieService';
 import css from './MovieGrid.module.css';
 
 interface MovieGridProps {
@@ -14,11 +15,10 @@ export default function MovieGrid({ movies, onSelect }: MovieGridProps) {
           <div className={css.card} onClick={() => onSelect(movie)}>
             <img
               className={css.image}
-              src={
-                movie.poster_path
-                  ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-                  : '/no-image.svg'
-              }
+              src={getImageUrl(
+                movie.poster_path ?? movie.backdrop_path,
+                'w500'
+              )}
               alt={movie.title}
               loading="lazy"
             />

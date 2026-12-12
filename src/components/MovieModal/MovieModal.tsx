@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { Movie } from '../../types/movie';
+import { getImageUrl } from '../../services/movieService';
 import css from './MovieModal.module.css';
 
 interface MovieModalProps {
@@ -45,11 +46,10 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
           &times;
         </button>
         <img
-          src={
-            movie.backdrop_path
-              ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}`
-              : '/no-image.svg'
-          }
+          src={getImageUrl(
+            movie.backdrop_path ?? movie.poster_path,
+            'original'
+          )}
           alt={movie.title}
           className={css.image}
         />
